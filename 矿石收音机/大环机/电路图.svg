@@ -1,0 +1,52 @@
+<svg viewBox="0 0 680 446" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" role="img">
+  <title>大环矿石收音机电路图：耳塞作为最右侧终点负载</title>
+  <desc>大环电感L2顶端与可变电容C顶端相连构成并联谐振，经锗二极管检波后，旁路电容C2与泄放电阻R挂在输出线上，高阻耳塞作为最右侧主负载落地，整机浮置不接地。</desc>
+  <rect x="0" y="0" width="680" height="446" fill="#ffffff"/>
+
+  <text x="36" y="30" fill="#26215c" font-size="15" font-weight="500">大环矿石收音机电路图 · 无电池 / 无天地线 / 浮置自包含</text>
+
+  <text x="200" y="64" fill="#5f5e5a" font-size="12" text-anchor="middle">① 谐振选台（L2 ∥ C）</text>
+  <text x="400" y="64" fill="#5f5e5a" font-size="12" text-anchor="middle">② 检波</text>
+  <text x="540" y="64" fill="#5f5e5a" font-size="12" text-anchor="middle">③ 音频输出</text>
+  <path d="M320 76 L320 312" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M452 76 L452 312" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <path d="M120 118 L120 160 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 L120 300" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M280 118 L280 196 M264 196 L296 196 M264 214 L296 214 M280 214 L280 300" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M120 118 L280 118" fill="none" stroke="#1d9e75" stroke-width="2.4"/>
+  <path d="M120 300 L575 300" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <path d="M280 118 L355 118" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M355 106 L355 130 L380 118 Z" fill="#2c2c2a"/>
+  <path d="M381 106 L381 130" fill="none" stroke="#2c2c2a" stroke-width="2.4"/>
+  <path d="M381 118 L575 118" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <path d="M445 118 L445 196 M429 196 L461 196 M429 214 L461 214 M445 214 L445 300" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M510 118 L510 172 M510 220 L510 300" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <rect x="498" y="172" width="24" height="48" rx="1" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M575 118 L575 180 M575 216 L575 300" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+  <ellipse cx="575" cy="198" rx="15" ry="18" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+
+  <circle cx="280" cy="118" r="3" fill="#1d9e75"/>
+  <circle cx="120" cy="300" r="3" fill="#2c2c2a"/>
+  <circle cx="445" cy="118" r="3" fill="#2c2c2a"/>
+  <circle cx="510" cy="118" r="3" fill="#2c2c2a"/>
+  <circle cx="575" cy="118" r="3" fill="#2c2c2a"/>
+
+  <text x="120" y="104" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">L2 大环天线</text>
+  <text x="120" y="324" fill="#0f6e56" font-size="12" text-anchor="middle">≈250µH 等效电感</text>
+  <text x="280" y="104" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C 可变电容</text>
+  <text x="280" y="324" fill="#5f5e5a" font-size="12" text-anchor="middle">10–365pF</text>
+  <text x="366" y="94" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">D1 1N34A 锗管</text>
+  <text x="366" y="150" fill="#5f5e5a" font-size="11" text-anchor="middle">A阳极 →|← K阴极(带环端)</text>
+  <text x="445" y="324" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C2 旁路</text>
+  <text x="445" y="341" fill="#5f5e5a" font-size="12" text-anchor="middle">1–10nF</text>
+  <text x="510" y="324" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">R 泄放</text>
+  <text x="510" y="341" fill="#5f5e5a" font-size="12" text-anchor="middle">10–47kΩ</text>
+  <text x="575" y="324" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">高阻耳塞</text>
+  <text x="575" y="341" fill="#5f5e5a" font-size="12" text-anchor="middle">≥2kΩ</text>
+
+  <rect x="36" y="360" width="608" height="66" rx="8" fill="#f1efe8" stroke="#d3d1c7" stroke-width="1"/>
+  <text x="50" y="384" fill="#2c2c2a" font-size="12">信号流：大环 L2 ∥ C 谐振 → D1 检波 → C2/R 并在输出两端 → 高阻耳塞（最右终点负载）出声</text>
+  <text x="50" y="408" fill="#0f6e56" font-size="12">C2、R、耳塞三者并联，左右顺序不影响电气；大环顶端已接电容顶端（绿色节点A），LC 才闭合谐振</text>
+</svg>

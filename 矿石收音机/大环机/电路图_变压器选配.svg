@@ -1,0 +1,85 @@
+<svg viewBox="0 0 840 510" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" role="img">
+  <title>大环矿石收音机电路图：经 KPB-02 阻抗匹配变压器驱动低阻耳机/喇叭（选配）</title>
+  <desc>大环电感与可变电容并联谐振，锗二极管检波后，C2/R 仍在检波节点，信号经选配变压器 T1 高阻侧抽头变换，低阻侧色线接低阻耳机或喇叭。与直连版二选一，不可同时接。</desc>
+  <rect x="0" y="0" width="840" height="510" fill="#ffffff"/>
+
+  <text x="36" y="30" fill="#26215c" font-size="15" font-weight="500">大环矿石收音机电路图 · 变压器选配版（低阻耳机/喇叭输出）</text>
+  <text x="36" y="50" fill="#993c1d" font-size="12">与《电路图.svg》直连版二选一，两条输出支路不可同时焊接</text>
+
+  <text x="200" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">① 谐振选台（L2 ∥ C）</text>
+  <text x="345" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">② 检波</text>
+  <text x="470" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">③ 音频节点</text>
+  <text x="660" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">④ 变压器匹配（选配）</text>
+  <path d="M290 90 L290 350" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M415 90 L415 350" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M530 90 L530 350" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <path d="M130 130 L130 172 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 L130 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M270 130 L270 208 M254 208 L286 208 M254 226 L286 226 M270 226 L270 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M130 130 L270 130" fill="none" stroke="#1d9e75" stroke-width="2.4"/>
+  <path d="M130 320 L600 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <path d="M270 130 L345 130" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M345 118 L345 142 L370 130 Z" fill="#2c2c2a"/>
+  <path d="M371 118 L371 142" fill="none" stroke="#2c2c2a" stroke-width="2.4"/>
+  <path d="M371 130 L600 130" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <path d="M450 130 L450 208 M434 208 L466 208 M434 226 L466 226 M450 226 L450 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M510 130 L510 184 M510 244 L510 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <rect x="498" y="184" width="24" height="60" rx="1" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <path d="M600 130 L600 152 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 L600 320" fill="none" stroke="#185fa5" stroke-width="2"/>
+  <path d="M632 158 L632 180 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20" fill="none" stroke="#185fa5" stroke-width="2"/>
+  <path d="M620 146 L620 306 M626 146 L626 306" fill="none" stroke="#5f5e5a" stroke-width="2.2"/>
+
+  <circle cx="600" cy="196" r="3" fill="#185fa5"/>
+  <circle cx="600" cy="218" r="3" fill="#185fa5"/>
+  <circle cx="600" cy="240" r="3" fill="#185fa5"/>
+  <path d="M600 196 L578 196 M600 218 L578 218 M600 240 L578 240" fill="none" stroke="#185fa5" stroke-width="1.4"/>
+  <text x="574" y="186" fill="#185fa5" font-size="11" text-anchor="end">20K</text>
+  <text x="574" y="208" fill="#185fa5" font-size="11" text-anchor="end">10K</text>
+  <text x="574" y="230" fill="#185fa5" font-size="11" text-anchor="end">5K</text>
+
+  <circle cx="632" cy="198" r="2.5" fill="#185fa5"/>
+  <circle cx="632" cy="218" r="2.5" fill="#185fa5"/>
+  <circle cx="632" cy="238" r="2.5" fill="#185fa5"/>
+  <circle cx="632" cy="258" r="2.5" fill="#185fa5"/>
+  <path d="M632 198 L652 198 M632 218 L652 218 M632 238 L652 238 M632 258 L652 258" fill="none" stroke="#185fa5" stroke-width="1.4"/>
+
+  <path d="M652 198 L748 198 M652 258 L748 258" fill="none" stroke="#185fa5" stroke-width="1.8"/>
+  <path d="M748 198 L748 216 M748 240 L748 258" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+  <path d="M748 216 L766 204 L766 252 L748 240 Z" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+  <path d="M766 210 a14 14 0 0 1 0 36" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+
+  <circle cx="270" cy="130" r="3" fill="#1d9e75"/>
+  <circle cx="450" cy="130" r="3" fill="#2c2c2a"/>
+  <circle cx="510" cy="130" r="3" fill="#2c2c2a"/>
+  <circle cx="600" cy="130" r="3" fill="#2c2c2a"/>
+  <circle cx="600" cy="320" r="3" fill="#2c2c2a"/>
+
+  <text x="130" y="116" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">L2 大环天线</text>
+  <text x="130" y="344" fill="#0f6e56" font-size="12" text-anchor="middle">≈250µH</text>
+  <text x="270" y="116" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C 可变电容</text>
+  <text x="270" y="344" fill="#5f5e5a" font-size="12" text-anchor="middle">10–365pF</text>
+  <text x="358" y="102" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">D1 1N34A</text>
+  <text x="358" y="164" fill="#5f5e5a" font-size="11" text-anchor="middle">A阳极 →|← K阴极</text>
+  <text x="450" y="344" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C2 旁路</text>
+  <text x="450" y="361" fill="#5f5e5a" font-size="12" text-anchor="middle">1–10nF</text>
+  <text x="510" y="344" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">R 泄放</text>
+  <text x="510" y="361" fill="#5f5e5a" font-size="12" text-anchor="middle">10–47kΩ</text>
+
+  <text x="600" y="112" fill="#185fa5" font-size="13" font-weight="500" text-anchor="middle">T1 KPB-02</text>
+  <text x="600" y="344" fill="#5f5e5a" font-size="12" text-anchor="middle">高阻侧 800Ω–200K</text>
+  <text x="678" y="186" fill="#185fa5" font-size="11">红4Ω</text>
+  <text x="678" y="206" fill="#185fa5" font-size="11">黄8Ω</text>
+  <text x="678" y="226" fill="#185fa5" font-size="11">蓝16Ω</text>
+  <text x="678" y="246" fill="#185fa5" font-size="11">白32Ω</text>
+  <text x="756" y="288" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">低阻耳机</text>
+  <text x="756" y="306" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">/ 小喇叭</text>
+
+  <rect x="36" y="384" width="768" height="104" rx="8" fill="#f1efe8" stroke="#d3d1c7" stroke-width="1"/>
+  <text x="50" y="408" fill="#2c2c2a" font-size="12">信号流：L2 ∥ C 谐振 → D1 检波 → C2/R 留在检波节点 → T1 高阻侧抽头（5K–20K 试）→ 低阻侧色线 → 耳机/喇叭</text>
+  <text x="50" y="432" fill="#185fa5" font-size="12">C2、R 必须在检波节点（高阻侧）；不要挪到变压器次级。次级是独立浮置回路，只接负载。</text>
+  <text x="50" y="456" fill="#993c1d" font-size="12">二选一：直连版用高阻耳塞（≥2kΩ），不加变压器；此版才用 KPB-02 + 低阻负载。不可同时接。</text>
+  <text x="50" y="478" fill="#5f5e5a" font-size="12">变压器只处理检波后的音频、不进 LC 回路；它不放大功率，只改善匹配，且有插损。</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg viewBox="0 0 1000 560" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" role="img">
+  <title>大环矿石收音机电路图：SPDT 切换高阻耳塞直连 / 经 KPB-02 驱动低阻耳机（双输出版）</title>
+  <desc>大环电感与可变电容并联谐振，锗二极管检波后，C2/R 留在检波节点，经 SPDT 开关二选一：A 档直连高阻耳塞；B 档经 KPB-02 阻抗匹配变压器到低阻耳机/喇叭。两档互斥，不可同时接。</desc>
+  <rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+
+  <text x="36" y="30" fill="#26215c" font-size="15" font-weight="500">大环矿石收音机电路图 · 双输出切换版（高阻 / 低阻耳机）</text>
+  <text x="36" y="50" fill="#993c1d" font-size="12">检波后加 SPDT 开关二选一：A 档高阻耳塞直连，B 档经变压器到低阻耳机；两档互斥，不可并接</text>
+
+  <text x="200" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">① 谐振选台（L ∥ C）</text>
+  <text x="345" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">② 检波</text>
+  <text x="470" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">③ 音频节点</text>
+  <text x="600" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">④ SPDT 切换</text>
+  <text x="770" y="78" fill="#5f5e5a" font-size="12" text-anchor="middle">⑤ 双路输出</text>
+  <path d="M290 90 L290 420" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M415 90 L415 420" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M540 90 L540 420" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M660 90 L660 420" fill="none" stroke="#e3e1d9" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- 谐振回路：大环电感 + 可变电容并联 -->
+  <path d="M130 130 L130 172 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 L130 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M270 130 L270 208 M254 208 L286 208 M254 226 L286 226 M270 226 L270 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M130 130 L270 130" fill="none" stroke="#1d9e75" stroke-width="2.4"/>
+  <path d="M130 320 L880 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <!-- D1 检波：三角形顶点朝右为阴极，接检波输出 -->
+  <path d="M270 130 L345 130" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M345 118 L345 142 L370 130 Z" fill="#2c2c2a"/>
+  <path d="M371 118 L371 142" fill="none" stroke="#2c2c2a" stroke-width="2.4"/>
+  <path d="M371 130 L600 130" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <!-- C2 旁路 + R 泄放：留在检波节点 -->
+  <path d="M450 130 L450 208 M434 208 L466 208 M434 226 L466 226 M450 226 L450 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <path d="M510 130 L510 184 M510 244 L510 320" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+  <rect x="498" y="184" width="24" height="60" rx="1" fill="none" stroke="#2c2c2a" stroke-width="1.8"/>
+
+  <!-- SPDT 开关：公共端在检波输出，A 掷向上（高阻），B 掷向下（低阻） -->
+  <circle cx="600" cy="130" r="3.5" fill="#5f5e5a"/>
+  <circle cx="638" cy="98" r="3.5" fill="#0f6e56"/>
+  <circle cx="638" cy="180" r="3.5" fill="#185fa5"/>
+  <path d="M600 130 L638 98" fill="none" stroke="#5f5e5a" stroke-width="2.4"/>
+  <text x="620" y="148" fill="#5f5e5a" font-size="12" font-weight="500" text-anchor="middle">SW1</text>
+  <text x="620" y="162" fill="#5f5e5a" font-size="11" text-anchor="middle">SPDT</text>
+  <text x="650" y="92" fill="#0f6e56" font-size="12" font-weight="500">A 高阻档</text>
+  <text x="648" y="174" fill="#185fa5" font-size="12" font-weight="500">B 低阻档</text>
+
+  <!-- A 路：高阻耳塞直连（上方，绿色） -->
+  <path d="M638 98 L700 98" fill="none" stroke="#0f6e56" stroke-width="2.2"/>
+  <ellipse cx="722" cy="98" rx="22" ry="11" fill="#ffffff" stroke="#0f6e56" stroke-width="2"/>
+  <path d="M722 88 L722 108" fill="none" stroke="#0f6e56" stroke-width="1.6"/>
+  <path d="M744 98 L880 98 L880 320" fill="none" stroke="#0f6e56" stroke-width="2.2"/>
+  <text x="722" y="126" fill="#0f6e56" font-size="13" font-weight="500" text-anchor="middle">J1 高阻耳塞</text>
+  <text x="722" y="142" fill="#5f5e5a" font-size="11" text-anchor="middle">≥2kΩ（陶瓷/晶体）直连</text>
+  <text x="880" y="150" fill="#0f6e56" font-size="11" text-anchor="end">回浮置公共端</text>
+
+  <!-- B 路：T1 变压器到低阻耳机（下方，蓝色） -->
+  <path d="M638 180 L672 180 L672 210" fill="none" stroke="#185fa5" stroke-width="2.2"/>
+  <path d="M672 210 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22 a11 11 0 0 1 0 22" fill="none" stroke="#185fa5" stroke-width="2"/>
+  <path d="M704 210 a11 11 0 0 0 0 22 a11 11 0 0 0 0 22 a11 11 0 0 0 0 22 a11 11 0 0 0 0 22 a11 11 0 0 0 0 22" fill="none" stroke="#185fa5" stroke-width="2"/>
+  <path d="M690 204 L690 332 M696 204 L696 332" fill="none" stroke="#5f5e5a" stroke-width="2.2"/>
+  <path d="M672 320 L672 320" fill="none" stroke="#185fa5" stroke-width="2.2"/>
+
+  <!-- T1 高阻侧抽头示意 -->
+  <circle cx="672" cy="232" r="3" fill="#185fa5"/>
+  <circle cx="672" cy="254" r="3" fill="#185fa5"/>
+  <circle cx="672" cy="276" r="3" fill="#185fa5"/>
+  <path d="M672 232 L648 232 M672 254 L648 254 M672 276 L648 276" fill="none" stroke="#185fa5" stroke-width="1.4"/>
+  <text x="644" y="228" fill="#185fa5" font-size="11" text-anchor="end">20K</text>
+  <text x="644" y="250" fill="#185fa5" font-size="11" text-anchor="end">10K</text>
+  <text x="644" y="272" fill="#185fa5" font-size="11" text-anchor="end">5K</text>
+
+  <!-- T1 低阻侧色线到 J2 -->
+  <circle cx="704" cy="232" r="2.5" fill="#185fa5"/>
+  <circle cx="704" cy="254" r="2.5" fill="#185fa5"/>
+  <circle cx="704" cy="276" r="2.5" fill="#185fa5"/>
+  <circle cx="704" cy="298" r="2.5" fill="#185fa5"/>
+  <path d="M704 232 L742 232 M704 254 L742 254 M704 276 L742 276 M704 298 L742 298" fill="none" stroke="#185fa5" stroke-width="1.4"/>
+  <path d="M742 254 L808 254 M742 298 L808 298" fill="none" stroke="#185fa5" stroke-width="1.8"/>
+  <path d="M808 254 L808 268 M808 284 L808 298" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+  <path d="M808 268 L824 258 L824 294 L808 284 Z" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+  <path d="M824 264 a13 13 0 0 1 0 34" fill="none" stroke="#2c2c2a" stroke-width="2"/>
+
+  <!-- 节点圆点 -->
+  <circle cx="270" cy="130" r="3" fill="#1d9e75"/>
+  <circle cx="450" cy="130" r="3" fill="#2c2c2a"/>
+  <circle cx="510" cy="130" r="3" fill="#2c2c2a"/>
+  <circle cx="600" cy="320" r="3" fill="#2c2c2a"/>
+  <circle cx="672" cy="320" r="3" fill="#185fa5"/>
+  <circle cx="880" cy="320" r="3" fill="#0f6e56"/>
+
+  <!-- 元件标注 -->
+  <text x="130" y="116" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">L 大环天线</text>
+  <text x="130" y="344" fill="#0f6e56" font-size="12" text-anchor="middle">≈250µH</text>
+  <text x="270" y="116" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C 可变电容</text>
+  <text x="270" y="344" fill="#5f5e5a" font-size="12" text-anchor="middle">10–365pF</text>
+  <text x="358" y="102" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">D1 1N34A</text>
+  <text x="358" y="164" fill="#5f5e5a" font-size="11" text-anchor="middle">A阳极 →|← K阴极</text>
+  <text x="450" y="344" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">C2 旁路</text>
+  <text x="450" y="361" fill="#5f5e5a" font-size="12" text-anchor="middle">1–10nF</text>
+  <text x="510" y="344" fill="#26215c" font-size="13" font-weight="500" text-anchor="middle">R 泄放</text>
+  <text x="510" y="361" fill="#5f5e5a" font-size="12" text-anchor="middle">10–47kΩ</text>
+
+  <text x="690" y="200" fill="#185fa5" font-size="13" font-weight="500" text-anchor="middle">T1 KPB-02</text>
+  <text x="690" y="346" fill="#5f5e5a" font-size="11" text-anchor="middle">高阻侧 800Ω–200K</text>
+  <text x="750" y="228" fill="#185fa5" font-size="11">红4Ω</text>
+  <text x="750" y="250" fill="#185fa5" font-size="11">黄8Ω</text>
+  <text x="750" y="272" fill="#185fa5" font-size="11">蓝16Ω</text>
+  <text x="750" y="294" fill="#185fa5" font-size="11">白32Ω</text>
+  <text x="858" y="280" fill="#26215c" font-size="12" font-weight="500" text-anchor="middle">J2 低阻耳机</text>
+  <text x="858" y="296" fill="#26215c" font-size="12" font-weight="500" text-anchor="middle">/ 小喇叭</text>
+
+  <!-- 说明框 -->
+  <rect x="36" y="392" width="928" height="148" rx="8" fill="#f1efe8" stroke="#d3d1c7" stroke-width="1"/>
+  <text x="50" y="416" fill="#2c2c2a" font-size="12">信号流：L ∥ C 谐振 → D1 检波 → C2/R 留在检波节点 → SW1 二选一 →【A】J1 高阻耳塞 直连　/　【B】T1 高阻侧抽头 → 低阻侧色线 → J2</text>
+  <text x="50" y="440" fill="#0f6e56" font-size="12">A 档：检波节点 → SW1 → J1 高阻耳塞（≥2kΩ）→ 浮置公共端。高阻耳塞本身已匹配，优先用此档，声音最直接。</text>
+  <text x="50" y="462" fill="#185fa5" font-size="12">B 档：检波节点 → SW1 → T1 高阻侧（5K–20K 逐档试）→ 低阻侧色线（32Ω 白 / 16Ω 蓝 / 8Ω 黄 / 4Ω 红）→ J2 低阻负载。</text>
+  <text x="50" y="484" fill="#993c1d" font-size="12">两档互斥：SW1 只能接通一路，J1 与 J2 不可并接、不可同时出声；变压器次级是独立浮置回路，绝不接浮置公共端。</text>
+  <text x="50" y="506" fill="#5f5e5a" font-size="12">C2、R 必须在检波节点（高阻侧，SW1 之前），不要挪到变压器次级。变压器只处理检波后的音频、不进 LC 回路，不放大功率、有插损。</text>
+  <text x="50" y="528" fill="#5f5e5a" font-size="12">整机不接地、无电池：大环与检波输出、两只耳机插座都在同一浮置系统内。任一条输出支路断开的那档即为空档。</text>
+</svg>

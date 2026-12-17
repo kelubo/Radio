@@ -1,0 +1,155 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{FD-50/10 · 50\,$\Omega$ / 10\,W 假负载套件\\[2mm] \large 电路与实物分析}
+\author{}
+\date{2026年12月11日}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{归档位置：}\texttt{D:/Git/Radio/发射/假负载/FD-50-10/}。属于\textbf{发射链测试设备}，与接收类目录（\texttt{矿石收音机/}、\texttt{直放式收音机/}）分开。同目录下 \texttt{../QRPGuys-12W/} 是另一种 4$\times$200\,$\Omega$ 方案的假负载，二者结构不同，分开存放。
+
+\section{三张图}
+
+\subsection{图 1：电路图}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{01_电路图_40x2k并联50欧.jpg}
+\caption{电路图：40 只 2\,k$\Omega$ 并联成 50\,$\Omega$ 假负载，D1 检波输出到 J2}
+\end{figure}
+
+电路图逐字标注：
+
+\begin{itemize}[noitemsep]
+  \item 图题/型号：\textbf{FD-50/10: 10W 50 Ohms Dummy Load}
+  \item \textbf{J1}：RF Input，旁注 50\,Ohms/10\,W；1 脚接上轨、2 脚接下轨
+  \item \textbf{R1 \ldots R40}：40 只 2\,k$\Omega$，旁注 \textbf{40 $\times$ 2K 1/4W}（图中只画 R1、R40 作代表）
+  \item \textbf{D1*}：检波二极管
+  \item \textbf{R2}：100\,k$\Omega$；\textbf{C1*}：10\,nF
+  \item \textbf{J2}：Measurement（测量输出）
+  \item 注释：\textbf{* = Parts not incl in kit}（带星号元件套件不含）
+\end{itemize}
+
+连接关系：J1 $\to$ 40 只 2\,k$\Omega$ 并联网络（跨上下轨）$\to$ D1 $\to$ R2$\parallel$C1 滤波 $\to$ J2。负载网络与检波支路共地。
+
+\subsection{图 2：实物——BNC 接口与电阻阵列特写}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{02_实物_BNC接口特写.jpg}
+\caption{实物特写：BNC 母座与两排色环电阻}
+\end{figure}
+
+可见蓝色 PCB、BNC 母座、两排轴向色环电阻，以及板端黄色/蓝色元件（D1、C1 位置）。
+
+\subsection{图 3：实物——整板}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{03_实物_整板与检波元件.jpg}
+\caption{实物整板：左 RF IN、右 Test Point，中间 40 只电阻}
+\end{figure}
+
+\begin{itemize}[noitemsep]
+  \item 左端 BNC 丝印 \textbf{J1 RF IN}
+  \item 右端 BNC 丝印 \textbf{J2 Test Point}
+  \item 板面丝印 \textbf{10W 50 Ohms Dummy Load}
+  \item 电阻位丝印可见 R20、R40、R41
+  \item 右端黄色元件为 D1，蓝色为 C1
+\end{itemize}
+
+\section{原理分析}
+
+\subsection{1．40 只 2\,k$\Omega$ 并联：用小数量的功率凑大功率}
+
+\begin{itemize}[noitemsep]
+  \item 阻值：2000\,$\Omega$ $\div$ 40 = \textbf{50.0\,$\Omega$}（精确匹配 50\,$\Omega$ 系统）
+  \item 功率：0.25\,W $\times$ 40 = \textbf{10\,W}
+  \item 用大量小功率电阻并联替代一只 10\,W/50\,$\Omega$ 大功率电阻，优点：
+  \begin{itemize}[noitemsep]
+    \item 1/4\,W 色环电阻便宜、易采购；
+    \item 误差被平均，匹配精度高；
+    \item 表面积大、散热好（无需专门散热片，但要通风）。
+  \end{itemize}
+\end{itemize}
+
+\subsection{2．工作电压与电流}
+
+满功率 10\,W 馈入 50\,$\Omega$：
+
+\begin{table}[htbp]
+\centering
+\caption{满功率工作点}
+\begin{tabularx}{0.7\linewidth}{@{}lX@{}}
+\toprule
+量 & 值 \\
+\midrule
+$V_{\mathrm{rms}}$ & $\sqrt{10\times50}$ = \textbf{22.36\,V} \\
+$I_{\mathrm{rms}}$ & 22.36/50 = \textbf{0.45\,A} \\
+$V_{\mathrm{peak}}$ & 22.36$\times\sqrt{2}$ = \textbf{31.62\,V} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+属于\textbf{低电压、大电流}场景：BNC 与走线要能过 0.45\,A，绝缘压力不大。
+
+\subsection{3．检波测量支路}
+
+\begin{itemize}[noitemsep]
+  \item D1 + R2(100\,k) + C1(10\,nF) 构成\textbf{包络检波}；
+  \item 时间常数 $\tau$ = 100\,k $\times$ 10\,n = \textbf{1.0\,ms}，截止频率 $f_c\approx$ \textbf{159\,Hz}；
+  \item 把 RF 整流滤波成直流电压，从 J2 接电压表读功率；
+  \item D1 需承受 $\geq$31.6\,V 峰值反压：1N4148（$V_{\mathrm{RRM}}$=100\,V）够用；锗管 1N60 反压不足，不能用。
+\end{itemize}
+
+\subsection{4．局限}
+
+\begin{itemize}[noitemsep]
+  \item 这是\textbf{假负载 + 简易功率指示}，不是精密功率计：
+  \begin{itemize}[noitemsep]
+    \item 半波检波，二极管压降未补偿；
+    \item 需按 D1 的压降曲线校准才能读绝对功率；
+  \end{itemize}
+  \item $\tau$=1\,ms 适合 CW / AM / 慢速调制；\textbf{SSB 瞬时包络变化快，读数会明显偏低}；
+  \item 真正测功率应用热电偶功率计或经校准的检波功率计。
+\end{itemize}
+
+\subsection{5．使用要点}
+
+\begin{itemize}[noitemsep]
+  \item 调试发射机\textbf{必须先接假负载}，不能空载或接真天线调试——避免烧末级，也避免违规发射。
+  \item 满功率时 40 只电阻明显发热，无散热片，连续发射限制在 10\,W 内并保持通风。
+  \item 套件\textbf{不含 D1、R2、C1}，需自行配置（D1 建议 1N4148；R2 100\,k；C1 10\,nF）。
+\end{itemize}
+
+\section{与整机方案的关系}
+
+\begin{itemize}[noitemsep]
+  \item 属于\textbf{发射链}测试设备，与接收模块互补；
+  \item 后续若做 SSB/航空发射调试，这台假负载是必备台面设备；
+  \item 它只能吸收功率、给出粗略指示，不能替代驻波比电桥或频谱仪。
+\end{itemize}
+
+\section{待核实}
+
+\begin{itemize}[noitemsep]
+  \item 电路图与实物板丝印的 R41 编号（图中 R2=100\,k 为检波负载，实物丝印另见 R41）。
+  \item D1 的具体型号（图上未标注，按反压需求推断 1N4148 一类）。
+\end{itemize}
+
+\end{document}

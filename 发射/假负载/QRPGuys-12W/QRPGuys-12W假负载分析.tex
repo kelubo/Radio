@@ -1,0 +1,185 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{QRPGuys 12W · 50\,$\Omega$ / 12\,W 假负载 + 功率计\\[2mm] \large 电路与实物分析}
+\author{}
+\date{2026年12月11日}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{归档位置：}\texttt{D:/Git/Radio/发射/假负载/QRPGuys-12W/}。属于\textbf{发射链测试设备}，与接收类目录（\texttt{矿石收音机/}、\texttt{直放式收音机/}）分开。同目录下 \texttt{../FD-50-10/} 是另一种 40$\times$2\,k$\Omega$ 方案的假负载，二者结构不同，分开存放。
+
+\section{四张图}
+
+\subsection{图 1：电路图}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{01_电路图_4x200欧并联50欧.jpg}
+\caption{电路图：4 只 200\,$\Omega$/3\,W 并联成 50\,$\Omega$，1N5711 峰值检波，C1 0.01\,$\mu$F，三端输出}
+\end{figure}
+
+电路图逐字标注：
+
+\begin{itemize}[noitemsep]
+  \item \textbf{INPUT 50 OHM}：输入（BNC），外壳接地
+  \item \textbf{R1--4}：\textbf{200\,$\Omega$ / 3W EACH}，4 只并联后接地——负载本体
+  \item \textbf{D1}：\textbf{1N5711}（肖特基二极管），检波
+  \item \textbf{C1}：\textbf{0.01\,$\mu$F}，峰值保持滤波
+  \item 输出三端：\texttt{+}（检波直流）、\texttt{REF}（经顶部长导线直接接输入节点）、\texttt{-}（接地）
+\end{itemize}
+
+连接关系：INPUT $\to$ 4$\times$200\,$\Omega$ 并联网络到地；同节点经 D1 $\to$ C1 到地取峰值，输出 \texttt{+} 与 \texttt{-} 之间即直流电压；\texttt{REF} 端把 RF 原样引出，供示波器观察包络。
+
+\subsection{图 2：套件散件}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{02_套件散件_PCB与元件.jpg}
+\caption{散件：绿色 PCB、BNC 母座、4 只 200\,$\Omega$/3\,W 水泥电阻、1N5711、C1 等}
+\end{figure}
+
+\begin{itemize}[noitemsep]
+  \item PCB 丝印：\textbf{QRPGuys 12W Dummy Load /Power meter · V$^2$/100=Watts · www.qrpguys.com · 011016}
+  \item 4 只浅蓝色轴向电阻印字 \textbf{200\,$\Omega$ 5\% 3W}
+  \item 右上角黑色三脚件为输出端排针；黄色元件为 C1，蓝色小管为 D1（1N5711）；BNC 母座单列
+\end{itemize}
+
+\subsection{图 3：实物——装配板正面}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{03_实物_装配板正面.jpg}
+\caption{实物：4 只 200\,$\Omega$ 电阻竖立焊接，D1/C1 位于顶部}
+\end{figure}
+
+可见 4 只 200\,$\Omega$/3\,W 电阻竖向并排焊在板上、下端共地；顶部 \texttt{D1} 蓝色管、\texttt{C1} 黄色电容与 RF 输出端；丝印 \texttt{+ RF -} 标注极性。
+
+\subsection{图 4：实物——BNC 接口特写}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{04_实物_BNC接口特写.jpg}
+\caption{实物：BNC 母座与丝印 V$^2$/100=Watts 公式}
+\end{figure}
+
+板面清楚印着 \textbf{QRPGuys 12W Dummy Load /Power meter · V$^2$/100=Watts}，证明图 1/图 2 的公式一致（初看缩略图易误读成 V$^2$/400，放大后确认是 100）。
+
+\section{原理分析}
+
+\subsection{1．4 只 200\,$\Omega$ 并联：50\,$\Omega$ / 12\,W}
+
+\begin{itemize}[noitemsep]
+  \item 阻值：200\,$\Omega$ $\div$ 4 = \textbf{50.0\,$\Omega$}，精确匹配 50\,$\Omega$ 系统
+  \item 功率：3\,W $\times$ 4 = \textbf{12\,W}
+  \item 与 \texttt{FD-50-10}（40$\times$2\,k$\Omega$/0.25\,W $\to$ 50\,$\Omega$/10\,W）思路相同：用小功率电阻并联凑大功率，误差被平均、散热面积大、易采购。这款只用 4 只 3\,W 电阻，焊点少、体积更紧凑。
+\end{itemize}
+
+满功率 12\,W 馈入 50\,$\Omega$ 的工作点：
+
+\begin{table}[htbp]
+\centering
+\caption{满功率工作点}
+\begin{tabularx}{0.7\linewidth}{@{}lX@{}}
+\toprule
+量 & 值 \\
+\midrule
+$V_{\mathrm{rms}}$ & $\sqrt{12\times50}$ = \textbf{24.49\,V} \\
+$I_{\mathrm{rms}}$ & 24.49/50 = \textbf{0.49\,A} \\
+$V_{\mathrm{peak}}$ & 24.49$\times\sqrt{2}$ = \textbf{34.64\,V} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{2．V$^2$/100=Watts 公式的来源}
+
+电压表并接在 \texttt{+}（C1 上端）与 \texttt{-}（地）之间，读到的是 C1 被 D1 充到的\textbf{峰值电压 $V_p$}，不是有效值。功率换算：
+
+\begin{verbatim}
+Vrms = Vp / sqrt(2)
+P = Vrms^2 / R = (Vp/sqrt(2))^2 / 50 = Vp^2 / 100
+\end{verbatim}
+
+即丝印公式 \textbf{P(W) = $V_{\mathrm{read}}^2$ / 100}（$V$ 为表读电压；前提是 50\,$\Omega$ 负载、峰值检波）。例：表读 25\,V $\to$ 25$^2$/100 = 6.25\,W，与图 2 丝印一致，也与公开资料算例吻合。
+
+\subsection{3．D1 用 1N5711 的意义：肖特基低压降}
+
+\texttt{FD-50-10} 的 D1 未标型号（建议 1N4148，$V_f\approx$0.7\,V）；这款指定 \textbf{1N5711 肖特基}，正向压降仅约 0.3--0.4\,V，小功率时误差小得多。按 $V_f\approx$0.35\,V 估算的读数误差：
+
+\begin{table}[htbp]
+\centering
+\caption{按 1N5711 压降估算的读数误差}
+\begin{tabularx}{\linewidth}{@{}lXXXX@{}}
+\toprule
+真功率 & 峰值电压 & 表读电压 & 按 V$^2$/100 算得 & 偏低 \\
+\midrule
+12\,W & 34.64\,V & 34.29\,V & 11.76\,W & 2\% \\
+5\,W & 22.36\,V & 22.01\,V & 4.85\,W & 3\% \\
+1\,W & 10.00\,V & 9.65\,V & 0.93\,W & 7\% \\
+0.1\,W & 3.16\,V & 2.81\,V & 0.079\,W & 21\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+肖特基的低 $V_f$ 让小功率段更准，但 \textbf{$<$1\,W 仍有明显偏低}，需按 D1 压降曲线校准；如要读绝对值，最好用已知功率源校准刻度。1N5711 反向耐压 $V_{\mathrm{RRM}}\approx$70\,V，满功率峰值反压 34.6\,V，余量约 2 倍，安全。
+
+\subsection{4．C1 与读数保持}
+
+C1=0.01\,$\mu$F 充到 RF 峰值，放电靠电压表内阻：数字表 10\,M$\Omega$ 时 $\tau\approx$100\,ms，1\,M$\Omega$ 时约 10\,ms。时间常数远大于 RF 周期（$\geq$1\,MHz 即 $\geq$1\,$\mu$s）即可正确保持峰值；但\textbf{SSB 快包络仍跟不上，读数偏低}，适合 CW / AM / FM。这一点与 \texttt{FD-50-10} 相同。
+
+\subsection{5．REF 输出端的用途}
+
+电路图顶部的长导线把输入 RF 直接引到输出端中间的 \texttt{REF} 脚。电压表接 \texttt{+} 与 \texttt{-} 读直流功率；\texttt{REF} 与 \texttt{-} 之间输出的是\textbf{未经检波的 RF}，可接示波器直接看发射包络/波形，是这套件比 \texttt{FD-50-10}（只有一路 Measurement 输出）多出的实用功能。
+
+\section{两款假负载对比}
+
+\begin{table}[htbp]
+\centering
+\caption{FD-50/10 与 QRPGuys 12W 对比}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+项目 & FD-50/10 & QRPGuys 12W \\
+\midrule
+负载电阻 & 40$\times$2\,k$\Omega$ / 0.25\,W & 4$\times$200\,$\Omega$ / 3\,W \\
+阻抗 / 功率 & 50\,$\Omega$ / 10\,W & 50\,$\Omega$ / 12\,W \\
+检波二极管 & 未标配（建议 1N4148） & \textbf{1N5711（肖特基，套件含）} \\
+滤波 & R2 100\,k $\parallel$ C1 10\,nF & C1 0.01\,$\mu$F（靠表内阻放电） \\
+读数公式 & 需自行校准 & 丝印给定 \textbf{P=V$^2$/100} \\
+RF 监测输出 & 无 & 有（REF 端） \\
+检波元件 & 套件不含，需自配 & D1/C1 在套件内 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+注：两者都是半波峰值检波，二极管压降未补偿，低功率段（$<$1\,W）读数明显偏低；都不是精密功率计。
+
+\section{使用要点}
+
+\begin{itemize}[noitemsep]
+  \item 调试发射机\textbf{必须先接假负载}，不能空载或接真天线——避免烧末级、避免违规发射。
+  \item 满功率 12\,W 时 4 只电阻发热，无散热片，连续发射要通风并控制在额定内。
+  \item 功率换算直接用丝印公式 \textbf{P = $V_{\mathrm{read}}^2$/100}（$V$ 为表读峰值电压），低功率段要按 D1 压降修正或校准。
+\end{itemize}
+
+\section{待核实}
+
+\begin{itemize}[noitemsep]
+  \item 套件是否含 BNC 母座与输出排针（散件图看是含的，图 2 可见）。
+  \item 1N5711 实物极性（图 3 蓝色管色环端方向）与 REF 端推荐用法（示波器探头接 REF 对地看包络）。
+\end{itemize}
+
+\end{document}

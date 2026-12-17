@@ -1,0 +1,153 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{3TD-B 型低阻耳塞三管机（V1.2）\\[2mm] \large 电路与实物分析}
+\author{}
+\date{2026年12月17日}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{归档位置：}\texttt{D:/Git/Radio/来复式收音机/3TD-B/}。属于\textbf{有源接收机}，与无源的\texttt{矿石收音机/}、TRF 的\texttt{直放式收音机/}分开存放。核心架构是\textbf{来复式（reflex）+ 可选再生}，1.5\,V 单电池、全硅管、直驱 8--32\,$\Omega$ 低阻耳机。
+
+\section{三张图}
+
+\subsection{图 1：电路图}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{01_电路图_3TD-B三管机.jpg}
+\caption{3TD-B 三管机电路图：磁棒天线 $\to$ 9011 高放 $\to$ 双 1N4148 倍压检波 $\to$ 来复 $\to$ 9014 $\to$ 9015 射随 $\to$ 低阻耳机}
+\end{figure}
+
+电路图逐字标注：
+
+\begin{itemize}[noitemsep]
+  \item 图题：\textbf{3TD-B 型低阻耳塞三管机电路图（V1.2）}
+  \item \textbf{C1}：140\,pF 可变电容；\textbf{L1}：磁棒调谐线圈（脚 1、2）
+  \item \textbf{L2}（脚 3、4）、\textbf{L3}（脚 5、6）：耦合/反馈线圈
+  \item \textbf{W1}：200\,k$\Omega$；\textbf{R1}：51\,k$\Omega$；\textbf{BG1}：9011（$h_{FE}=110$）
+  \item \textbf{D1 / D2}：1N4148 $\times 2$；\textbf{C2}：0.01\,$\mu$F；\textbf{C3}：100\,pF
+  \item \textbf{GZL}：2.5\,mH 高频扼流圈；$I_1=0.2$--0.4\,mA
+  \item \textbf{R2}：1.2\,k$\Omega$；\textbf{W2}：50\,k$\Omega$；\textbf{R3}：20\,k$\Omega$；\textbf{C4}：0.02\,$\mu$F
+  \item \textbf{C5}：10\,$\mu$F；\textbf{BG2}：9014（$h_{FE}=350$）；\textbf{BG3}：9015（$h_{FE}=350$）
+  \item \textbf{R4}：150\,$\Omega$；\textbf{I$_2$}=2--3\,mA；\textbf{CZ}：接 8--32\,$\Omega$ 耳机；\textbf{E}：1.5\,V
+\end{itemize}
+
+\subsection{图 2：实物焊面与跳线}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{02_实物_焊面与跳线.jpg}
+\caption{实物焊面：板上标注断口 C（单/双声道耳机）、断口 B（再生/不使用）、电流测试跳线、偏流电位器、3TD-B VER 1.2 丝印}
+\end{figure}
+
+可见电阻焊点、两只偏流电位器、跳线焊盘，以及板面丝印 ``低阻耳塞三管收音机''、``3TD-B VER 1.2''、``20171104''。断口 B 控制再生通断，断口 C 选择单/双声道耳机。
+
+\subsection{图 3：实物元件面与电池}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{03_实物_元件面与电池.jpg}
+\caption{实物元件面：磁棒天线、9014/9015 三极管、CBG223P 可变电容与一节 1.5\,V AAA 电池}
+\end{figure}
+
+可见顶部磁棒天线（铜色线圈）、9014 与 9015 三极管、CBG223P 可变电容，以及南孚 1.5\,V AAA 电池；右侧 3.5\,mm 耳机插座。
+
+\section{原理分析}
+
+\subsection{1．电路架构：来复式信号链}
+
+这是\textbf{来复式（reflex）+ 可选再生}的有源收音机，1.5\,V 单电池、全硅管、直驱 8--32\,$\Omega$ 低阻耳机。信号流：
+
+\begin{verbatim}
+磁棒天线(L1/L2/L3) 选台 -> BG1(9011) 高频放大
+  -> D1/D2(1N4148 x2) 倍压检波
+  -> 音频经 C3/GZL 回送 BG1 来复放大（一管两用）
+  -> C5(10uF) -> BG2(9014) 电压放大
+  -> BG3(9015 PNP) 射极跟随器 -> CZ -> 8~32 ohm 耳机
+\end{verbatim}
+
+BG1 先放大高频，检波后的音频又回到 BG1 再放大一次（来复），一管顶两管用。
+
+\subsection{2．为什么 1.5\,V 硅管能驱动低阻耳机}
+
+普通单管机用 1.5\,V 供电就得用锗管配高阻耳塞；这台的关键在 \textbf{BG3（9015 PNP）射极跟随器}：电压增益约等于 1，但电流放大倍数大、输出阻抗低，把 BG2 送来的电压信号变成能推动 32\,$\Omega$ 耳机的电流。因此既能全硅管、又能用手机/MP3 的普通 32\,$\Omega$ 耳机，不依赖难找的锗管和高阻耳塞。来复、再生、倍压检波三大法宝它占了全部。
+
+\subsection{3．三只管子的选型（已联网核对）}
+
+\begin{table}[htbp]
+\centering
+\caption{三只晶体管参数核对}
+\begin{tabularx}{\linewidth}{@{}llllX@{}}
+\toprule
+位号 & 型号 & 极性/用途 & 关键参数 & 说明 \\
+\midrule
+BG1 & 9011 & NPN 高频管 & $V_{CEO}$ 30\,V，$f_T\approx150$--370\,MHz & 高放+来复，$h_{FE}\approx110$ \\
+BG2 & 9014 & NPN 低放管 & $V_{CEO}$ 45\,V，$f_T\approx150\,$MHz & 电压放大，$h_{FE}\approx350$ \\
+BG3 & 9015 & \textbf{PNP} 低放管 & $V_{CEO}-45\,$V，$h_{FE}\approx350$ & 射随输出，互补极性 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+90 系列前缀（ST90/C90/A90/UTC90 等）特性与管脚排列相同，可互换；9015 是 PNP，替换时极性不能错。
+
+\subsection{4．电流、功耗与电池续航（实算）}
+
+\begin{table}[htbp]
+\centering
+\caption{整机电流与功耗}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+量 & 低端 & 高端 \\
+\midrule
+$I_1$（BG1 静态） & 0.2\,mA & 0.4\,mA \\
+$I_2$（BG3 静态） & 2\,mA & 3\,mA \\
+整机电流 & 2.2\,mA & 3.4\,mA \\
+整机功耗 @1.5\,V & 3.3\,mW & 5.1\,mW \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+一节 AAA 碱性电池（约 900--1200\,mAh）理论续航约 \textbf{265--545 小时}（未计电池内阻与老化）。偏流电位器调 BG1 静态电流是灵敏度/失真的平衡点：调小省电但可能不起振，调大音量增大但会失真。
+
+\subsection{5．板上两个断口与调试点}
+
+\begin{itemize}[noitemsep]
+  \item \textbf{断口 B（再生）}：接通后 L3 构成正反馈，提高灵敏度与选择性；过强会自激啸叫，需调到临界点稍下。
+  \item \textbf{断口 C（声道）}：切换单声道/双声道耳机接法，兼容立体声耳机（双声道并接或只用一路）。
+  \item \textbf{电流测试跳线}：断开后串万用表测静态电流，用于把 $I_1/I_2$ 调到标注值。
+  \item \textbf{GZL 2.5\,mH 摆放}：公开资料强调高频扼流圈须远离磁棒，否则易啸叫。
+\end{itemize}
+
+\section{与整机方案的关系}
+
+\begin{itemize}[noitemsep]
+  \item 属于\textbf{有源接收}的纯模拟简易方案：无 MCU、无软件、1.5\,V 一节电池，比 Si4735 方案简单得多，适合做``断电可用''的备份接收机或入门制作。
+  \item 与已归档的\texttt{直放式收音机/}（2SK439D+TA7368P，TRF+功放）相比：这台用\textbf{来复}省管子、用\textbf{射随}直驱低阻耳机；那台用独立高放+集成功放，结构更``正规''但需 3\,V。
+  \item 它只能接收（且是 AM 中波为主），不能替代全波段/SSB/网络模块。
+\end{itemize}
+
+\section{待核实 / 制作备注}
+
+\begin{itemize}[noitemsep]
+  \item L1/L2/L3 具体匝数与磁棒尺寸图上未标；公开同类方案用直径 10\,mm $\times$ 80\,mm 磁棒、调谐线圈约 80 匝、耦合 8 匝（0.07\,mm $\times$ 7 丝包线），可作绕制起点，实际以覆盖中波为准。
+  \item C1 140\,pF 加 CBM223P 自带微调校准覆盖；若要覆盖 520--1710\,kHz，需核算 $LC$ 组合。
+  \item 9015 极性（PNP）与 D1/D2 方向装配时务必核对，装反无声。
+  \item 图 2/图 3 是同一块板的焊面与元件面，断口 B/C 的具体跳线焊盘位置以实物丝印为准。
+\end{itemize}
+
+\end{document}

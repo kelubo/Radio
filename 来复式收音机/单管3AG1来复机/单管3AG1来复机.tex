@@ -1,0 +1,91 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,openany]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{单管 3AG1 来复式收音机 · 电路图整理}
+\author{}
+\date{2026年12月19日}
+
+\begin{document}
+\maketitle
+
+\chapter{电路图与元件}
+
+\noindent\textbf{来源：}抖音视频截图（用户提供的老式收音机电路图，书名/作者未标注）。这是\textbf{单管来复式}收音机，与 \texttt{../3TD-B/} 的三管机、\texttt{../../直放式收音机/} 的有源直放式不同。图片原件与裁剪版均已随本文存档，仅提取文字，不重绘。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{电路图_裁剪.jpg}
+\caption{单管 3AG1 来复式收音机电路图（老书籍扫描）}
+\end{figure}
+
+\section{元件清单}
+
+图中各元件标注如下（按位号与图上数值照录）：
+
+\begin{table}[htbp]
+\centering
+\caption{元件参数}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+位号 & 标注 & 说明 \\
+\midrule
+BG1 & 3AG1 & 锗 PNP 高频小功率晶体管，本机唯一放大管 \\
+L1 & 65T & 磁棒天线主线圈（调谐），65 匝 \\
+L2 & 7T & 磁棒上的反馈/耦合线圈，7 匝 \\
+L3 & 2.5\,mH & 高频扼流圈（RFC），为高放提供直流通路、阻挡高频 \\
+C1 & 270\,p & 可变电容，与 L1 组成输入调谐回路 \\
+C2 & 5/20\,p & 半可变（微调）电容，用于反馈/统调 \\
+C3 & 0.01\,$\mu$F & 旁路电容 \\
+C4 & 100\,p & 耦合/旁路电容 \\
+D1, D2 & 二极管 & 检波（二极管检波，音频取出） \\
+R1 & 22\,k$\Omega$ & 偏置/负载电阻 \\
+— & 电位器 & 音量调节 \\
+— & 800\,$\Omega$ & 耳塞（高阻耳机） \\
+— & 1.5\,V & 电池（单节干电池供电） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{电路判断：来复式}
+
+\textbf{来复式}（reflex）的核心特征是：\emph{只用一只晶体管，让信号两次经过它}——先作高频放大，检波后的音频再回送到同一管作低频放大，从而用最少的管子获得较高增益。本图符合这一结构：
+
+\begin{enumerate}[noitemsep]
+  \item 磁棒天线 L1 与 C1 选出电台高频信号，送入 BG1（3AG1）作高频放大；
+  \item 放大后的高频经 D1、D2 检波取出音频；
+  \item 音频经 C2 等回送到 BG1 再一次作低频放大；
+  \item L3（2.5\,mH）作高频扼流圈，给 BG1 提供直流通路而阻止高频窜入电源；
+  \item 末级经电位器调音量，推动 800\,$\Omega$ 高阻耳塞发声。
+\end{enumerate}
+
+3AG1 是国产锗 PNP 高频小功率管（3AG 系列），常用于早期收音机的高频放大与来复级；由于其低频增益有限，来复式多用高阻耳塞直接聆听，而不驱动低阻喇叭。
+
+\section{与库内其他机型对照}
+
+\begin{table}[htbp]
+\centering
+\caption{本机与 Radio 库已有收音机电路的区别}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+机型 & 放大器件 & 电路特点 \\
+\midrule
+本机（单管 3AG1） & 1 只锗管 & 来复式，一管兼高放与低放，配磁棒天线 \\
+3TD-B 三管机 & 3 只晶体管 & 三管来复/超外差，见 \texttt{../3TD-B/} \\
+直放式（2SK439D+TA7368P） & 场效应管 + IC & 高放、检波、低放分工，见 \texttt{../../直放式收音机/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

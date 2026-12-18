@@ -1,0 +1,67 @@
+% !TeX program = xelatex
+\documentclass[UTF8]{ctexbook}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\title{中波/短波双波段 3DQ 矿石收音机}
+\author{——商品页说明文字整理与电路图存档}
+\date{2026年12月18日}
+
+\begin{document}
+\maketitle
+
+\chapter{产品说明（文字提取）}
+
+以下内容提取自该机的商品介绍页，仅取文字；原页中的电路图已另行存档（见下一章）。
+原文有若干错别字（如“极度之”“程现”“性趣”），已在保留原意的前提下订正。
+
+\section{前言}
+
+矿石收音机是一种很原始的收音装置，因为它不需要电源，依靠天线接收空中的高频电波能量，
+再经检波转化成音频信号，直接驱动耳机或者喇叭。上世纪 50--60 年代，在那个物质极度匮乏的年代里，
+连吃饭都成问题，当时拥有一台矿石收音机都是一种奢侈品。当年无线电爱好者使用最原始和简单的
+电子零部件（在现在看来都不算是电子零件），呈现出各种各样的矿石收音机，
+在那个年代里，也给无线电爱好者留下了太多的记忆。但随着技术的提高和生活条件的提高，
+矿石机已经慢慢地淡出历史的舞台。
+
+矿石机作为收音机的鼻祖，无线电爱好者通过使用和制作，可以深入地理解和掌握无线电理论基础知识，
+是很好的学习器材；可以带动身边小朋友的兴趣，让小朋友丢掉手中的手机和游戏，
+从小培养基础的无线电理论和学习动手能力。
+
+\section{产品设计：电路及工作原理}
+
+本机为\textbf{中波/短波双波段无源矿石机}，两路各用一只 3DQ 检波，
+双联可变电容调谐，由波段开关切换中波与短波通道。
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{中波通道}：中波外接天线接中波大环线圈，配 $18$--$365\,\mathrm{pF}\times2$ 双联可变电容调谐，3DQ 检波；
+  \item \textbf{短波通道}：短波外接天线经短波天调接入短波磁环线圈，同样由双联电容调谐、3DQ 检波；
+  \item \textbf{公共输出}：中波/短波由波段开关切换后，经微安表指示，驱动外接耳机或外接喇叭。
+\end{itemize}
+
+\noindent\textbf{关于 3DQ：}3DQ 是国产结型场效应管（JFET）的标号，矿石机爱好者常用它作检波元件，
+替代传统二极管。它不是矿石，也不需要供电；整机仍属无源接收——检波所需能量来自天线接收到的电磁波。
+有实验指出，3DQ 检波的输出阻抗约 $1\,\mathrm{k}\Omega$ 量级，适合直接驱动高阻舌簧耳机；
+也有资料对比认为 3SK192（标号 3XP）等管型灵敏度更高。此处按商品页原样记录所用管型。
+
+\chapter{电路图存档}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{01_电路图_中波短波双波段3DQ机.jpg}
+  \caption{中波/短波双波段 3DQ 矿石收音机电路图：
+  上半部分为中波通道（中波外接天线、大环线圈、$18$--$365\,\mathrm{pF}\times2$ 双联、3DQ），
+  下半部分为短波通道（短波外接天线、短波天调、磁环线圈、3DQ），
+  右侧为波段开关、微安表及外接耳机/喇叭}
+  \label{fig:circuit}
+\end{figure}
+
+\end{document}

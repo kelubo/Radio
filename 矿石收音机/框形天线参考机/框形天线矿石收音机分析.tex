@@ -1,0 +1,181 @@
+\documentclass[UTF8]{ctexbook}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\title{框形（大环）天线矿石收音机实物分析}
+\author{——白色利兹线密绕木框 + 双联空气可变电容}
+\date{2026年12月18日}
+
+\begin{document}
+\maketitle
+
+\chapter{图片档案}
+
+本目录收录一台无源框形天线矿石收音机的实物照片，从正面与背面两个角度拍摄。
+这台机器是本章分析的对象，也是本项目大环矿石收音机（见上级目录 \texttt{大环机/}）的同类参考实物。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{01_实物_正面_木盒面板.jpg}
+  \caption{正面：木框天线竖立，中央木盒罩住检波与调谐机构，
+  面板上露出黑色调谐旋钮与耳机插孔；木框顶部可见电容动片转盘}
+  \label{fig:front}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{02_实物_背面_双联电容与绕线.jpg}
+  \caption{背面：中央为金属外壳双联空气可变电容（可见两组扇形动片与转轴），
+  白色丝包利兹线密绕于木框四周并以绑线固定，底座为木质}
+  \label{fig:back}
+\end{figure}
+
+\chapter{整机判读}
+
+\section{这是什么}
+
+这是一台\textbf{完全无源}的矿石收音机：没有电池、没有放大、没有扬声器，
+信号能量全部来自空中电磁波，经框形天线拾取、LC 谐振选台、二极管检波后直接推动高阻耳机。
+其最大特点是\textbf{把天线与调谐电感合为一体}——绕在木框上的多匝线圈既是接收天线，
+又是谐振回路的电感，因此不需要天地线，整机自包含、可整体转动。
+
+\section{逐图细节}
+
+\subsection*{正面（图~\ref{fig:front}）}
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{木框天线}：长方形的竹/木条框架竖立在木质底座上，四周绕满白色线材；
+  \item \textbf{中央木盒}：圆形顶盖的木质小盒，罩住检波二极管与接线，起保护与美化作用；
+  \item \textbf{黑色大旋钮}：调谐旋钮，通过长轴连接可变电容，用于选台；
+  \item \textbf{下方小圆孔}：耳机插孔，接高阻耳塞（这类矿机通常配 $2\,\mathrm{k}\Omega$ 以上的压电/晶体耳塞）；
+  \item \textbf{顶部露出的青绿色圆盘}：可变电容动片转盘的一部分，从木盒后上方探出。
+\end{itemize}
+
+\subsection*{背面（图~\ref{fig:back}）}
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{金属壳双联空气可变电容}：铝制方壳，透明的扇形动片组清晰可见，
+  共两组（双联），带转轴与调节螺杆。空气介质、$Q$ 值高、损耗小；
+  \item \textbf{白色线材}：多股白色绝缘细线并绕，用细绑线在木条上逐段固定，
+  从外观判断是\textbf{丝包（纱包）利兹线}，而非单股漆包线（待核实规格）；
+  \item \textbf{绕法}：密绕多匝，沿整个矩形框均匀排列，右侧与底边可见密集线束；
+  \item \textbf{底座}：宽木底板，框架两端插入固定，整机可平放或竖立。
+\end{itemize}
+
+\chapter{关键技术分析}
+
+\section{白色线材：为什么用利兹线}
+
+放大后可见白色线由多股绝缘细线绞合而成，这是典型的\textbf{丝包利兹线（litz wire）}。
+在中波波段，铜的趋肤深度极浅：$1\,\mathrm{MHz}$ 时约 $0.065\,\mathrm{mm}$，
+电流只走导体最外层薄壳，单股粗线的内部几乎是“死铜”。
+利兹线把一根粗导体拆成数十至数百根彼此绝缘的细股并绞合，
+使每股都处在趋肤深度以内，从而显著降低高频交流电阻、提高线圈 $Q$ 值。
+这与本项目《大环线材选择》一节的结论一致：利兹线是唯一“降电阻但不显著增大分布电容”的升级方案。
+
+\section{双联电容并联：覆盖中波低端}
+
+框形线圈匝数多、电感量较大，若只配单联 $365\,\mathrm{pF}$，
+谐振低端下不来、收不到 $530\,\mathrm{kHz}$ 附近的低端台。
+把双联电容的两联\textbf{并联}使用，容量翻倍到约 $730\,\mathrm{pF}$，
+即可把谐振频率低端拉下来。谐振关系 $f=1/(2\pi\sqrt{LC})$，
+两种容量下覆盖中波所需的电感如下（计算值）：
+
+\begin{table}[htbp]
+  \centering
+  \caption{中波覆盖所需电感（按 $f=1/(2\pi\sqrt{LC})$ 计算）}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXXX@{}}
+    \toprule
+    频率 & 单联 $365\,\mathrm{pF}$ 所需 $L$ & 双联并联 $730\,\mathrm{pF}$ 所需 $L$ \\
+    \midrule
+    $530\,\mathrm{kHz}$（低端） & $247\,\mathrm{\mu H}$ & $124\,\mathrm{\mu H}$ \\
+    $1000\,\mathrm{kHz}$（中段） & $69\,\mathrm{\mu H}$ & $35\,\mathrm{\mu H}$ \\
+    $1700\,\mathrm{kHz}$（高端） & $24\,\mathrm{\mu H}$ & $12\,\mathrm{\mu H}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+可见同一只线圈（例如 $L\approx124\,\mathrm{\mu H}$）：
+配双联并联 $730\,\mathrm{pF}$ 时低端约 $530\,\mathrm{kHz}$，
+配单联 $365\,\mathrm{pF}$ 时低端升到约 $750\,\mathrm{kHz}$。
+这正是此类大电感框形机普遍采用“双联并联”的原因——\textbf{用电容容量换低端覆盖}。
+（本项目大环机走的是相反路线：线圈电感做小到约 $250\,\mathrm{\mu H}$，
+配单联 $10\text{--}365\,\mathrm{pF}$ 即可覆盖中波，省掉第二联。）
+
+\section{框形天线的方向性：可转动的抗干扰利器}
+
+矩形框周长约 $2.4\,\mathrm{m}$，远小于中波波长（$300\text{--}566\,\mathrm{m}$），
+属于典型的\textbf{电小环（磁偶极子）天线}。其方向图呈“8”字形：
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{环面（框面）方向}接收最强，近似全向；
+  \item \textbf{环轴方向（垂直于框面）是深零点}，对准该方向的信号被显著抑制。
+\end{itemize}
+
+这带来两个实用价值：
+一是\textbf{抗干扰}——把强干扰台转到框面法线（零点）方向即可压低它；
+二是\textbf{定向测向}——转动框找信号最弱点，来波方向就在框面法线上（有 $180$ 度模糊，需辅助天线判向）。
+照片中木框装在底座上可整体转动，正是为了利用这一方向性，而不是单纯的摆放需求。
+
+\chapter{与本项目大环机的对照}
+
+\begin{table}[htbp]
+  \centering
+  \caption{框形参考机 vs 本项目大环机}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    项目 & 框形参考机（本目录实物） & 本项目大环机（\texttt{大环机/}） \\
+    \midrule
+    天线形状 & 矩形木框，密绕多匝 & 圆形木框，直径约 $60\,\mathrm{cm}$ \\
+    线材 & 白色丝包利兹线（多股） & 单股 $\Phi 0.65\,\mathrm{mm}$ 漆包线 \\
+    绕法 & 密绕多匝，绑线固定 & 单层疏绕 $11\text{--}13$ 匝 \\
+    调谐电容 & 双联空气电容，两联并联 $\approx730\,\mathrm{pF}$ & 单联 $10\text{--}365\,\mathrm{pF}$（可并联 $25\,\mathrm{pF}$ 调行程） \\
+    覆盖策略 & 大电感 + 大电容换低端覆盖 & 小电感（约 $250\,\mathrm{\mu H}$）+ 单联覆盖中波 \\
+    检波 & 二极管（型号待核实）藏于木盒 & 1N34A 锗管，外露焊接 \\
+    输出 & 面板耳机插孔，高阻耳塞 & 高阻直连 / SPDT 切换低阻变压器 \\
+    抗干扰 & 利用环轴零点方向性 & 同样可转动大环定向 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+两者是同一原理的两种实现：参考机用\textbf{利兹线密绕 + 双联并联}追求低损耗与低端覆盖，
+本项目用\textbf{单股疏绕 + 单联}追求简单、易绕与全行程刻度。没有绝对优劣，
+取决于手头线材、电容与是否在意低端台。
+
+\chapter{可借鉴之处与待核实项}
+
+\section{可借鉴到本项目}
+\begin{enumerate}[leftmargin=2em]
+  \item 若本地低端台（$530\text{--}700\,\mathrm{kHz}$）收不到，可把大环机电容换成双联并联，
+  或增加并联固定电容，牺牲高端换取低端覆盖；
+  \item 木框开槽/绑线固定的工艺，比裸漆包线直接缠绕更整齐、匝距更稳定，
+  分布电容更可控；
+  \item 用木盒罩住检波部分、只露旋钮与插孔，既保护焊点又美观，适合做成品外壳；
+  \item 利用框面法线的方向零点抑制本地强干扰台，调试时先转框找最佳方向再调谐。
+\end{enumerate}
+
+\section{待核实（照片无法确认）}
+\begin{enumerate}[leftmargin=2em]
+  \item 利兹线的具体规格（股数 $\times$ 线径，如 $0.04\times660$ 或 $0.1\times60$）与实际匝数；
+  \item 双联电容的容量（常见 $2\times365\,\mathrm{pF}$ 或 $2\times270\,\mathrm{pF}$）与是否确为并联；
+  \item 检波器件的型号（锗二极管 1N60/2AP9 还是矿石/晶体）；
+  \item 线圈电感实测值，以验证中波覆盖的实际范围。
+\end{enumerate}
+
+\chapter{参考来源}
+\begin{enumerate}[leftmargin=2em]
+  \item 环形天线原理与方向图：维库电子市场网《环形天线的原理 环形天线的应用》；
+  \item 小环天线方向图与 $Q$ 值：Joe Carr, \emph{Small Loop Antennas}, Radio Tech-Notes；
+  \item 利兹线在矿石机中的实测应用（木架密绕、双联并联覆盖中波）：haoDIY《做了一台满意的无天地线矿机》；
+  \item 本项目《大环线材选择》与《大环绕制》章节（上级目录 \texttt{大环机/大环矿石收音机制作说明.tex}）。
+\end{enumerate}
+
+\end{document}

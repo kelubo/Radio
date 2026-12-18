@@ -1,0 +1,122 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{中波发射的理论覆盖半径}
+\author{}
+\date{2026年12月18日}
+
+\begin{document}
+\maketitle
+
+\chapter{中波地波传播的覆盖半径}
+
+\section{概念与数据来源}
+
+中波（530--1600\,kHz）广播主要靠\textbf{地波}（沿地面传播的表面波）覆盖服务区：
+白天以地波为主，信号稳定、可预测；夜间电离层 D 层吸收减弱，天波增强，
+常出现远处同频台干扰，即所谓“白天本地台、夜间远台”。
+
+地波传播时大地并非理想导体，会吸收电波能量。衰减取决于频率、发射功率和地面电气参数
+（电导率 $\sigma$、介电常数 $\varepsilon$）：频率越低、地面导电性越好（海水、湿润土壤），
+衰减越小、覆盖越远；干燥沙地、岩石高原、冻土则明显缩短距离。
+
+工程上覆盖半径通常查 CCIR 推荐的\textbf{布雷默地波传播曲线}计算。
+本章表格与曲线据宋庆欣、周博《中波广播覆盖半径计算方法探讨》
+（\textit{中国有线电视}，2015 年第 10 期）整理，计算条件为
+$\varepsilon=4$、$\sigma=10^{-2}\,\mathrm{S/m}$（接近我国中部平原地区），
+农村地区标称可用场强取 $71\,\mathrm{dB}(\mu\mathrm{V/m})$，天线方向性系数取 1.5。
+网络流传的截图数据与原文一致，但截图把 $\sigma$ 的上标误作 $-12$、
+把 25\,kW 档误作 20\,kW，此处已据原文订正。
+
+\section{各功率、各频率的理论覆盖半径}
+
+\begin{table}[htbp]
+\centering
+\caption{中波频率在各功率下的理论覆盖半径（km，$\varepsilon=4,\ \sigma=10^{-2}\,\mathrm{S/m}$）}
+\label{tab:mw-coverage}
+\begin{tabularx}{\textwidth}{c *{4}{>{\centering\arraybackslash}X}}
+\toprule
+功率\,(kW) & 500\,kHz & 700\,kHz & 1\,MHz & 1.5\,MHz \\
+\midrule
+1  & 60  & 44  & 34  & 24  \\
+3  & 90  & 65  & 46  & 32  \\
+10 & 120 & 90  & 64  & 42  \\
+25 & 160 & 120 & 80  & 55  \\
+50 & 200 & 150 & 100 & 70  \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{覆盖半径随功率变化的曲线}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.2cm,y=0.025cm,>=Latex]
+  % 坐标轴与网格
+  \draw[->,thick] (0,0) -- (56,0) node[right] {功率\,(kW)};
+  \draw[->,thick] (0,0) -- (0,220) node[above] {半径\,(km)};
+  \foreach \y in {50,100,150,200} \draw[gray!25] (0,\y) -- (55,\y);
+  \foreach \x in {10,20,30,40,50} \draw[gray!25] (\x,0) -- (\x,210);
+  \foreach \x/\lab in {0/0,10/10,20/20,30/30,40/40,50/50}
+    \draw (\x,0) -- (\x,-4) node[below,yshift=-3pt] {\small \lab};
+  \foreach \y in {50,100,150,200}
+    \draw (0,\y) -- (-1.5,\y) node[left] {\small \y};
+  % 四条曲线：数据点 1,3,10,25,50 kW
+  \draw[very thick,blue]       plot[smooth] coordinates {(1,60)(3,90)(10,120)(25,160)(50,200)};
+  \draw[thick,teal]            plot[smooth] coordinates {(1,44)(3,65)(10,90)(25,120)(50,150)};
+  \draw[thick,orange]          plot[smooth] coordinates {(1,34)(3,46)(10,64)(25,80)(50,100)};
+  \draw[very thick,red]        plot[smooth] coordinates {(1,24)(3,32)(10,42)(25,55)(50,70)};
+  % 数据点标记
+  \foreach \x/\y in {1/60,3/90,10/120,25/160,50/200} \fill[blue] (\x,\y) circle (3pt);
+  \foreach \x/\y in {1/24,3/32,10/42,25/55,50/70}     \fill[red] (\x,\y) circle (3pt);
+  % 图例
+  \draw (32,190) -- (36,190) node[right,blue] {\small 500\,kHz};
+  \draw (32,178) -- (36,178) node[right,teal] {\small 700\,kHz};
+  \draw (32,166) -- (36,166) node[right,orange] {\small 1\,MHz};
+  \draw (32,154) -- (36,154) node[right,red] {\small 1.5\,MHz};
+\end{tikzpicture}
+\caption{中波各频率理论覆盖半径随发射功率的变化（据表 \ref{tab:mw-coverage} 重绘）}
+\end{figure}
+
+可以看出：\textbf{相同功率下频率越低覆盖越远}（500\,kHz 约为 1.5\,MHz 的 2.5--3 倍）；
+同一频率下覆盖半径随功率增大而增加，但增速渐缓——\textbf{功率翻数倍，半径只增约一倍}，
+因为场强随距离按指数规律衰减，单纯加大功率并不经济。
+
+\section{快速估算公式}
+
+原文由表中数据反推出近似关系：同功率下覆盖半径与频率成反比，
+
+\begin{equation}
+R = N \times \frac{500}{f},
+\end{equation}
+
+其中 $R$ 为待求频率下覆盖半径（km），$N$ 为该功率下 500\,kHz 对应的覆盖半径（km），
+$f$ 为广播频率（kHz）。例如 10\,kW 时 500\,kHz 的 $N=120$，则 603\,kHz 的
+$R=120\times500/603\approx99.5$\,km。
+
+该式与查曲线结果基本吻合，适用于\textbf{发射功率 50\,kW 以下、传播距离 200\,km 以内}的粗略估算。
+超出 200\,km 后绕射损耗增大，场强会急剧衰减，此式不再适用。
+
+\section{使用边界与注意事项}
+
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+\item 表中数值是特定地面电气参数（$\varepsilon=4,\ \sigma=10^{-2}$，我国中部平原）下的\textbf{理论估值}，并非实测保证值；不同地区须按实测电导率选对应地波传播曲线。
+\item 覆盖半径以标称可用场强（农村 $71\,\mathrm{dB}\mu\mathrm{V/m}$）为判据，实际可听范围还受接收机灵敏度、天线、地形地物、天波干扰与工业噪声影响，夜间的远处强台不等于稳定服务区。
+\item 中波频段资源受国家无线电管理约束，任何发射须依法取得许可；本章仅用于理解传播规律和估算覆盖范围，不涉及发射台设置。
+\end{itemize}
+
+\bigskip
+\noindent\textbf{资料来源}：宋庆欣，周博．中波广播覆盖半径计算方法探讨[J]．中国有线电视，2015(10)。
+
+\end{document}

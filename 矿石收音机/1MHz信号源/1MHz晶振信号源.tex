@@ -1,0 +1,97 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,openany]{ctexbook}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,bookmarks=true}
+
+\title{1\,MHz 晶振信号源}
+\author{}
+\date{2026年12月18日}
+
+\begin{document}
+\maketitle
+
+\chapter{1\,MHz 晶振信号源（矿石机校准用）}
+
+这是一台自制的固定频率信号源，核心是一只 \textbf{1.000000\,MHz 晶体振荡器}，
+用来给中波矿石收音机提供稳定的测试信号——校准刻度、验证接收通路、调试大环天线时都很方便。
+项目主文档 \texttt{矿石收音机/项目起点与实施路线.tex} 中提到“用信号源注入
+530/700/1000/1300/1700\,kHz，记下各频点旋钮角度”，本信号源正对应其中的 1000\,kHz 点。
+
+\section{实物照片}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{01_实物照片.jpg}
+\caption{1\,MHz 晶振信号源实物。图中标注：Antenna 天线（黄色线）、Audio In 音频输入、
+Power 电源、Oscillator 振荡器、Transformer 变压器、Ground 地线。}
+\end{figure}
+
+实物装在一小块洞洞板上，各接口用鳄鱼夹或插头引出：黄色线接天线，绿色鳄鱼夹接地线，
+黑色插头为音频输入，右上角红黑线接电源。板上有白色变压器和一只标有丝印的晶振/振荡器模块
+（照片中可见 \texttt{5101-1}、\texttt{03854} 等元件丝印）。
+
+\section{电路图}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{02_电路图.jpg}
+\caption{信号源电路图：1.000000\,MHz 晶振模块经 1000\,$\Omega$/8\,$\Omega$ 音频变压器
+与音频端耦合，天线与地分别接至振荡器模块两端，正负 9\,V 供电。}
+\end{figure}
+
+从电路图可读出以下连接关系：
+
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+\item \textbf{振荡器}：右侧方框标注 \texttt{1.000000\,Mhz}，为固定 1\,MHz 晶振振荡模块，
+其上端接天线符号，下端接地符号——即天线与地直接接在振荡器输出端，构成发射/感应回路。
+\item \textbf{音频变压器}：左侧线圈标注 1000\,$\Omega$，右侧标注 8\,$\Omega$，
+左侧经插头接耳机/音频端，右侧耦合到振荡器，用于音频与振荡回路之间的阻抗变换
+（实物照上另有 Audio In 插孔，具体信号流向以原作者说明为准）。
+\item \textbf{电源}：标注 $+$9\,volts 与 $-$9\,volts，即以正负 9\,V 双电源为振荡器供电（两节 9\,V 电池串联、中点接地亦可得）。
+\item \textbf{电感与地}：左侧画出带抽头的线圈，与变压器、电源共同构成振荡/耦合回路；
+电路下方为标准接地符号。
+\end{itemize}
+
+\section{元件与接线一览}
+
+\begin{table}[htbp]
+\centering
+\caption{信号源主要元件对照（据实物照与电路图整理）}
+\label{tab:src-parts}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{图中标注} & \textbf{对应元件} & \textbf{作用} \\
+\midrule
+1.000000\,Mhz & 1\,MHz 晶振振荡模块 & 产生固定 1\,MHz 载波，作为校准基准 \\
+1000\,$\Omega$/8\,$\Omega$ & 音频变压器 & 音频输入与振荡回路之间的阻抗变换/耦合 \\
+Audio In & 耳机插孔 & 注入音频信号 \\
+Antenna & 黄色天线线 & 把信号辐射出去，供附近的矿石机接收 \\
+Ground & 绿色鳄鱼夹 & 接地线，构成回路参考点 \\
+Power ($\pm 9$\,V) & 双电源 & 为振荡器供电 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{用途与注意}
+
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+\item \textbf{校准}：把信号源放在矿石机附近，调到 1000\,kHz 频点，转动大环方向或可变电容找到最强点，刻下旋钮角度；这就是主文档中五点校准法里的 1000\,kHz 一点。
+\item \textbf{验证通路}：收音机无声时，先用它注入信号，可快速判断故障在天线回路还是在检波/音频部分。
+\item \textbf{信号强度}：晶振模块输出功率很小，靠近场感应即可，天线不必很长；距离过远收不到属正常现象。
+\item \textbf{合规}：此类小功率信号源仅作近距离实验与机内调试，发射功率、频率占用须符合国家无线电管理规定，不得对广播业务造成干扰。
+\end{itemize}
+
+\bigskip
+\noindent\textbf{图片来源}：网络制作教程截图。实物照与电路图均为原始资料，未作改动，见同目录
+\texttt{01\_实物照片.jpg} 与 \texttt{02\_电路图.jpg}。
+
+\end{document}
